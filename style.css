@@ -161,49 +161,6 @@ small {
     margin: 10px 0 0;
 }
 
-.photo-upload {
-    position: absolute;
-    display: grid;
-    place-items: center;
-    border: 1px solid #8e344b66;
-    border-radius: 50%;
-    color: #743447;
-    background: #fffaf0eF;
-    opacity: 0;
-    transition: opacity .2s, transform .2s;
-}
-
-.photo-upload {
-    top: 18px;
-    right: 18px;
-    width: 34px;
-    height: 34px;
-    cursor: pointer;
-    opacity: .95;
-}
-
-.photo-upload span {
-    font: 20px/1 'DM Sans', sans-serif;
-}
-
-.photo-upload input {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    overflow: hidden;
-    clip: rect(0, 0, 0, 0);
-    clip-path: inset(50%);
-}
-
-.photo-card:hover .photo-upload,
-.photo-upload:focus-within {
-    opacity: 1;
-}
-
-.photo-upload:hover {
-    transform: scale(1.08);
-}
-
 .lock-panel {
     text-align: center;
     max-width: 460px;
@@ -1427,10 +1384,6 @@ small {
 
     .memories figcaption {
         font-size: clamp(10px, 3vw, 13px);
-    }
-
-    .photo-upload {
-        opacity: .7;
     }
 
     .cake-scene {

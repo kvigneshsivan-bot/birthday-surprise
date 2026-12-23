@@ -100,7 +100,7 @@ const CONFIG = {
 
     giftPhoto: "assets/gift-photo.jpeg",
 
-    giftAudio: "assets/gift-song.mp3", // Trimmed from 4:00 to 5:28.
+    giftAudio: "assets/gift-song.mp3", // Source segment begins at 4:00.
 
     whatsappPhoneNumber: "918667508658", // International digits only, including the country code.
 
@@ -138,13 +138,6 @@ const CONFIG = {
         three:
             "https://plain-apac-prod-public.komododecks.com/202612/22/LyCBjI5fPBQCi1KKlcE3/image.jpg"
     },
-
-    birthdayPhotos: {
-        one: "assets/letter-photo-top.jpeg",
-        two: "assets/letter-photo-middle.jpeg",
-        three: "assets/letter-photo-bottom.png"
-
-    }
 
 };
 
@@ -391,9 +384,6 @@ const letterPages = [
 const letterPaper = $("letterPaper");
 const letterScreen = $("letterScreen");
 const memoryPhotos = [$("photo1"), $("photo2"), $("photo3")];
-const photoSets = [CONFIG.photos, CONFIG.birthdayPhotos];
-const uploadedPhotoUrls = [[], []];
-let activeLetterPhotoSet = 0;
 const letterAudios = [
     $("loveLetterAudio"),
     $("birthdayWishAudio")
@@ -402,16 +392,6 @@ letterAudios[0].src = CONFIG.loveLetterAudio;
 letterAudios[1].src = CONFIG.birthdayWishAudio;
 const letterAudioStatus = $("letterAudioStatus");
 let activeLetterAudioIndex = -1;
-
-function selectLetterPhotos(index) {
-    activeLetterPhotoSet = index;
-    const photoSet = photoSets[index];
-    const configuredSources = [photoSet.one, photoSet.two, photoSet.three];
-
-    memoryPhotos.forEach((image, photoIndex) => {
-        image.src = uploadedPhotoUrls[index][photoIndex] || configuredSources[photoIndex];
-    });
-}
 
 function stopLetterAudios() {
 
@@ -491,7 +471,6 @@ function fitLetterPage(page) {
 function selectLetterPage(activeIndex) {
 
     letterPaper.classList.toggle("is-birthday", activeIndex === 1);
-    selectLetterPhotos(activeIndex);
 
     letterPages.forEach((page, index) => {
         const isActive = index === activeIndex;
@@ -548,6 +527,13 @@ if (CONFIG.giftPhoto.trim()) {
 }
 
 giftAudio.src = CONFIG.giftAudio;
+const GIFT_AUDIO_PLAYBACK_LIMIT_SECONDS = 30;
+
+giftAudio.addEventListener("timeupdate", () => {
+    if (giftAudio.currentTime >= GIFT_AUDIO_PLAYBACK_LIMIT_SECONDS) {
+        giftAudio.pause();
+    }
+});
 
 function playGiftAudio() {
     giftAudio.pause();
@@ -649,53 +635,14 @@ if (coverPhoto.complete) {
     revealCoverPhoto();
 }
 
-selectLetterPhotos(0);
-
-function bindPhotoUpload(inputId, imageId) {
-
-    const input = $(inputId);
-    const image = $(imageId);
-    const objectUrls = [null, null];
-
-    image.addEventListener("click", () => input.click());
-
-    image.addEventListener("keydown", event => {
-        if (event.key === "Enter" || event.key === " ") {
-            event.preventDefault();
-            input.click();
-        }
-    });
-
-    input.addEventListener("change", () => {
-
-        const file = input.files && input.files[0];
-
-        if (!file) {
-            return;
-        }
-
-        if (!file.type.startsWith("image/")) {
-            input.value = "";
-            return;
-        }
-
-        const pageIndex = activeLetterPhotoSet;
-        if (objectUrls[pageIndex]) {
-            URL.revokeObjectURL(objectUrls[pageIndex]);
-        }
-
-        objectUrls[pageIndex] = URL.createObjectURL(file);
-        uploadedPhotoUrls[pageIndex][memoryPhotos.indexOf(image)] = objectUrls[pageIndex];
-        image.src = objectUrls[pageIndex];
-
-    });
-
-}
-
-bindPhotoUpload("coverUpload", "coverPhoto");
-bindPhotoUpload("photoUpload1", "photo1");
-bindPhotoUpload("photoUpload2", "photo2");
-bindPhotoUpload("photoUpload3", "photo3");
+const configuredMemoryPhotos = [
+    CONFIG.photos.one,
+    CONFIG.photos.two,
+    CONFIG.photos.three
+];
+memoryPhotos.forEach((image, index) => {
+    image.src = configuredMemoryPhotos[index];
+});
 
 
 // =====================================
