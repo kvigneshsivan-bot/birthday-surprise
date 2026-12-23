@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Birthday Surprise ❤️</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;500;600;700&family=Cormorant+Garamond:wght@400;500;600&family=DM+Sans:wght@400;500;700&family=Great+Vibes&family=Noto+Sans+Tamil:wght@400;500;600;700&family=Noto+Serif+Tamil:wght@400;500;600;700&family=Nunito:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<main id="app">
+
+    <!-- SCREEN 1: PASSWORD -->
+
+    <section class="screen active" id="lock">
+
+        <div class="lock-grid">
+
+            <div class="photo-card">
+                <img id="coverPhoto"
+                src="https://plain-apac-prod-public.komododecks.com/202612/22/clZgjwDpSSYjZtDrLEPk/image.jpg"
+                alt="Special Memory">
+
+                <p>one of my favourite person</p>
+                <label class="photo-upload" for="coverUpload" aria-label="Replace cover photo">
+                    <span aria-hidden="true">＋</span>
+                    <input id="coverUpload" type="file" accept="image/*">
+                </label>
+            </div>
+
+            <div class="lock-panel">
+
+                <small>✦ SECRET ACCESS ✦</small>
+
+                <h1>Unlock Your Surprise</h1>
+
+                <p>Enter the 4-digit secret code</p>
+
+                <div class="dots" id="dots">
+                    <i></i>
+                    <i></i>
+                    <i></i>
+                    <i></i>
+                </div>
+
+                <div class="keypad">
+
+                    <button data-k="1">1</button>
+                    <button data-k="2">2</button>
+                    <button data-k="3">3</button>
+
+                    <button data-k="4">4</button>
+                    <button data-k="5">5</button>
+                    <button data-k="6">6</button>
+
+                    <button data-k="7">7</button>
+                    <button data-k="8">8</button>
+                    <button data-k="9">9</button>
+
+                    <button data-k="clear">⌫</button>
+                    <button data-k="0">0</button>
+                    <button data-k="enter">↵</button>
+
+                </div>
+
+                <p id="feedback" class="hint">
+                    A date only we would remember.
+                </p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- SCREEN 2: ENVELOPE -->
+
+    <section class="screen paper" id="envelopeScreen">
+
+        <div class="envelope-hearts" aria-hidden="true">
+            <span class="heart-pink">♥</span><span class="heart-sky">♥</span>
+            <span class="heart-red">♥</span><span class="heart-pink">♥</span>
+            <span class="heart-sky">♥</span><span class="heart-red">♥</span>
+            <span class="heart-pink">♥</span><span class="heart-sky">♥</span>
+            <span class="heart-red">♥</span><span class="heart-pink">♥</span>
+            <span class="heart-sky">♥</span><span class="heart-red">♥</span>
+            <span class="heart-pink">♥</span><span class="heart-sky">♥</span>
+            <span class="heart-red">♥</span><span class="heart-pink">♥</span>
+            <span class="heart-sky">♥</span><span class="heart-red">♥</span>
+        </div>
+
+        <small>SOMETHING HAS BEEN SAVED FOR YOU</small>
+
+        <h2>
+            To my favourite person,
+            <em id="nameTop">Your Name</em>
+        </h2>
+
+        <p>There is a little something waiting inside.</p>
+
+        <button class="envelope-button" id="envelope">
+
+            <div class="envelope">
+
+                <div class="letter-peek">
+                    Happy Birthday
+                    <small>with love ♡</small>
+                </div>
+
+                <div class="front"></div>
+
+                <div class="flap"></div>
+
+                <div class="seal">♡</div>
+
+            </div>
+
+            <span>TAP TO OPEN</span>
+
+        </button>
+
+    </section>
+
+
+    <!-- SCREEN 3: BIRTHDAY LETTER -->
+
+    <section class="screen letter-screen" id="letterScreen">
+
+        <article class="letter-card">
+
+            <div class="letter-column">
+                <div class="letter-toolbar">
+                    <nav class="letter-nav" role="tablist" aria-label="Letter pages">
+                        <button class="letter-tab is-active" id="loveLetterTab" type="button" role="tab"
+                            aria-selected="true" aria-controls="loveLetterPage">
+                            My Love Letter ❤️
+                        </button>
+                        <button class="letter-tab" id="birthdayWishTab" type="button" role="tab"
+                            aria-selected="false" aria-controls="birthdayWishPage">
+                            Birthday Wishes 🎂
+                        </button>
+                    </nav>
+                    <button class="primary" id="toCake">There's more... →</button>
+                </div>
+
+                <div class="letter-paper" id="letterPaper">
+                    <section class="letter-page is-active" id="loveLetterPage" role="tabpanel"
+                        aria-labelledby="loveLetterTab">
+                        <h2 lang="ta">என் மனதிற்கு மிகவும் பிடித்தவளுக்கு... ❤️</h2>
+                        <p class="letter-body" id="loveLetterText" lang="ta"></p>
+                    </section>
+
+                    <section class="letter-page birthday-letter-page" id="birthdayWishPage" role="tabpanel"
+                        aria-labelledby="birthdayWishTab" hidden>
+                        <h2 lang="ta">இன்று உன்னுடைய பிறந்தநாள்! 🎂❤️</h2>
+                        <p class="letter-body" id="birthdayWishText" lang="ta"></p>
+                    </section>
+                </div>
+                <audio id="loveLetterAudio" preload="auto"></audio>
+                <audio id="birthdayWishAudio" preload="auto"></audio>
+                <p class="letter-audio-status" id="letterAudioStatus" role="status" aria-live="polite" hidden></p>
+            </div>
+
+
+            <div class="memories" aria-label="Favorite photographs">
+
+                <figure>
+                    <img id="photo1"
+                    src="assets/letter-photo-top.jpeg"
+                    alt="Birthday memory, top photo"
+                    role="button"
+                    tabindex="0"
+                    aria-label="Replace first photo">
+
+                    <figcaption>little moments</figcaption>
+                    <input id="photoUpload1" type="file" accept="image/*" hidden>
+                </figure>
+
+                <figure>
+                    <img id="photo2"
+                    src="assets/letter-photo-middle.jpeg"
+                    alt="Birthday memory, center photo"
+                    role="button"
+                    tabindex="0"
+                    aria-label="Replace second photo">
+
+                    <figcaption>big smiles</figcaption>
+                    <input id="photoUpload2" type="file" accept="image/*" hidden>
+                </figure>
+
+                <figure>
+                    <img id="photo3"
+                    src="assets/letter-photo-bottom.png"
+                    alt="Birthday memory, bottom photo"
+                    role="button"
+                    tabindex="0"
+                    aria-label="Replace third photo">
+
+                    <figcaption>always treasured</figcaption>
+                    <input id="photoUpload3" type="file" accept="image/*" hidden>
+                </figure>
+
+            </div>
+
+        </article>
+
+    </section>
+
+
+    <!-- SCREEN 4: MAKE A WISH -->
+
+    <section class="screen dark" id="cakeScreen">
+
+        <small>A MOMENT JUST FOR YOU</small>
+
+        <h2 class="wish">
+            Make a <em>wish.</em>
+        </h2>
+
+        <p>
+            Close your eyes, think of something wonderful,
+            then tap the candles.
+        </p>
+
+
+        <div class="cake-scene">
+
+            <div class="candles">
+
+                <button class="candle">
+                    <i></i>
+                </button>
+
+                <button class="candle">
+                    <i></i>
+                </button>
+
+                <button class="candle">
+                    <i></i>
+                </button>
+
+            </div>
+
+
+            <div class="cake">
+
+                <div class="icing"></div>
+
+                <div class="sprinkles">
+                    •　•　•　•　•
+                </div>
+
+            </div>
+
+            <div class="plate"></div>
+
+        </div>
+
+
+        <p id="candleStatus">
+            Tap each candle to make your wish ✨
+        </p>
+
+        <button class="primary hidden" id="celebrate">
+            Let's celebrate →
+        </button>
+
+    </section>
+
+
+    <!-- SCREEN 5: FINAL CELEBRATION -->
+
+    <section class="screen dark final" id="finalScreen">
+
+        <canvas id="confetti"></canvas>
+
+        <div class="final-stars">
+            <button type="button" class="final-star-trigger video-trigger" aria-label="Play birthday video">✧</button>
+            <button type="button" class="final-star-trigger video-trigger" aria-label="Play birthday video">✦</button>
+            <button type="button" class="final-star-trigger video-trigger" aria-label="Play birthday video">✧</button>
+            <button type="button" class="final-star-trigger video-trigger" aria-label="Play birthday video">✦</button>
+            <button type="button" class="final-star-trigger video-trigger" aria-label="Play birthday video">✧</button>
+            <button type="button" class="final-star-trigger video-trigger" aria-label="Play birthday video">✦</button>
+            <button type="button" class="final-star-trigger video-trigger" aria-label="Play birthday video">✧</button>
+            <button type="button" class="final-star-trigger video-trigger" aria-label="Play birthday video">✦</button>
+            <button type="button" class="final-star-trigger video-trigger" aria-label="Play birthday video">✧</button>
+        </div>
+
+        <div class="final-content">
+
+            <small>TODAY IS YOUR DAY</small>
+
+            <button class="video-star video-trigger" id="videoStar" type="button" aria-label="Choose and play your birthday video">
+                ✦
+            </button>
+            <p class="video-star-hint">A LITTLE VIDEO SURPRISE FOR YOU</p>
+
+            <h1>
+                Happy Birthday
+                <br>
+                <em id="finalName">Beautiful Soul</em>
+            </h1>
+
+            <p id="finalMessage">
+                May your days be as lovely as the happiness
+                you bring to others. Keep shining,
+                today and always.
+            </p>
+
+            <p class="reply-waiting" id="starCompletionMessage" hidden>
+                I am waiting for your reply
+            </p>
+
+            <div class="gift-choice-panel" id="giftChoicePanel" hidden>
+                <button class="gift-choice-text" id="giftChoiceButton" type="button">
+                    Are you interested to see my gift? 🎁
+                </button>
+                <p class="gift-choice-hint" id="giftChoiceHint" aria-live="polite">
+                    Double-click for Yes · Single-click for No
+                </p>
+            </div>
+
+            <div class="heart">♡</div>
+
+            <button class="text-button" id="replay">
+                Replay the surprise ↻
+            </button>
+
+        </div>
+
+        <input id="birthdayVideo" type="file" accept="video/*" hidden>
+        <div class="video-modal" id="birthdayVideoModal" hidden>
+            <div class="video-dialog" role="dialog" aria-modal="true" aria-labelledby="videoTitle">
+                <audio id="firstStarAudio" preload="none" hidden></audio>
+                <button class="video-close" id="closeBirthdayVideo" type="button" aria-label="Close video">×</button>
+                <p class="video-dialog-kicker">A LITTLE VIDEO SURPRISE</p>
+                <h2 id="videoTitle">Just for you, Pattu</h2>
+                <p class="video-status" id="videoStatus" role="status" aria-live="polite"></p>
+                <img class="video-photo" id="birthdayPhotoPlayer" alt="First birthday surprise" hidden>
+                <button class="video-select-button" id="chooseBirthdayVideo" type="button">
+                    Choose a video to play here
+                </button>
+                <button class="video-select-button" id="continueAfterImage" type="button" hidden>
+                    Continue to the next star →
+                </button>
+                <video id="birthdayVideoPlayer" controls playsinline preload="auto" hidden></video>
+                <button class="video-select-button" id="nextBirthdayVideo" type="button" hidden>
+                    Move Next Song →
+                </button>
+            </div>
+        </div>
+
+    </section>
+
+    <!-- SCREEN 6: FINAL GIFT -->
+
+    <section class="screen gift-reveal-screen" id="giftScreen" aria-labelledby="giftTitle">
+        <article class="gift-presentation">
+            <p class="gift-eyebrow">A LITTLE PIECE OF FOREVER</p>
+            <h1 id="giftTitle">A Gift That Lasts Forever <span aria-hidden="true">❤️</span></h1>
+            <figure class="gift-photo-frame">
+                <div class="gift-photo-placeholder" id="giftPhotoPlaceholder">
+                    <span aria-hidden="true">♡</span>
+                    <p>உங்கள் புகைப்படம் இங்கே</p>
+                    <small>Set CONFIG.giftPhoto in script.js</small>
+                </div>
+                <img id="giftPhoto" alt="A cherished photograph" hidden>
+            </figure>
+            <audio id="giftAudio" preload="metadata" hidden></audio>
+            <p class="gift-audio-status" id="giftAudioStatus" role="status" aria-live="polite" hidden></p>
+            <p class="gift-message" id="giftMessage" lang="ta"></p>
+            <div class="gift-waiting-note">
+                <span aria-hidden="true">✦</span>
+                <p>Waiting for your Reply... ❤️</p>
+                <span aria-hidden="true">✦</span>
+            </div>
+            <button class="gift-action-button whatsapp-reply-button" id="whatsappReplyButton" type="button">
+                Reply to My Message ❤️
+            </button>
+            <p class="whatsapp-status" id="whatsappStatus" role="status" aria-live="polite" hidden></p>
+        </article>
+    </section>
+
+</main>
+
+<script src="script.js"></script>
+
+</body>
+</html>
