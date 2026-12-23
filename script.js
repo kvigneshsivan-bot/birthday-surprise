@@ -104,9 +104,9 @@ const CONFIG = {
 
     whatsappPhoneNumber: "918667508658", // International digits only, including the country code.
 
-    whatsappMessage: "Hi! I saw your surprise. ❤️",
+    whatsappMessage: "Hey paithiyam ithu na fix pannathu, nee delete pannitu new va type pannu... ❤️",
 
-    giftMessage: "இந்தக் கை எப்போதும் பிரியாது... ❤️",
+    giftMessage: "இந்த கையை  எப்போதும் பிரியாவிடமாட்டேன் ... ❤️",
 
     // Leave a slot empty to choose a local video when that star is clicked.
     videoUrls: [
