@@ -175,7 +175,7 @@ function go(id) {
     });
 
     if (id === "letterScreen") {
-        selectLetterPage(0);
+        selectLetterPage(1);
     } else {
         stopLetterAudios();
     }
@@ -381,6 +381,10 @@ const letterPages = [
     $("loveLetterPage"),
     $("birthdayWishPage")
 ];
+const letterAllowedEmails = new Set([
+    "k.vigneshsivan@gmail.com",
+    "andreajerin069@gmail.com"
+]);
 const letterPaper = $("letterPaper");
 const letterScreen = $("letterScreen");
 const memoryPhotos = [$("photo1"), $("photo2"), $("photo3")];
@@ -388,6 +392,7 @@ const letterAudios = [
     $("loveLetterAudio"),
     $("birthdayWishAudio")
 ];
+let loveLetterUnlocked = false;
 letterAudios[0].src = CONFIG.loveLetterAudio;
 letterAudios[1].src = CONFIG.birthdayWishAudio;
 const letterAudioStatus = $("letterAudioStatus");
@@ -486,7 +491,19 @@ function selectLetterPage(activeIndex) {
 }
 
 letterTabs.forEach((tab, index) => {
-    tab.addEventListener("click", () => selectLetterPage(index));
+    tab.addEventListener("click", () => {
+        if (index === 0 && !loveLetterUnlocked) {
+            const email = window.prompt("Enter your email address to open the love letter:");
+            if (!email || !letterAllowedEmails.has(email.trim().toLowerCase())) {
+                window.alert("This love letter is only available to invited readers.");
+                return;
+            }
+
+            loveLetterUnlocked = true;
+        }
+
+        selectLetterPage(index);
+    });
 });
 
 window.addEventListener("resize", () => {
