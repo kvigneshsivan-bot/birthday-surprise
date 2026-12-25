@@ -1076,13 +1076,15 @@ small {
 .final-stars button {
     position: absolute;
     display: grid;
-    width: 40px;
-    height: 40px;
+    width: 68px;
+    height: 68px;
     padding: 0;
     place-items: center;
     border: 0;
     background: transparent;
     color: var(--gold);
+    font-size: 50px;
+    line-height: 1;
     text-shadow: 0 0 14px #d8b56d88;
     animation: star-twinkle 2.8s ease-in-out infinite alternate;
     cursor: pointer;
@@ -1105,21 +1107,15 @@ small {
     border-radius: 50%;
 }
 
-.final-stars button:nth-child(1) { top: 12%; left: 13%; font-size: 25px; }
-.final-stars button:nth-child(2) { top: 23%; left: 77%; font-size: 22px; animation-delay: -.6s; }
-.final-stars button:nth-child(3) { top: 68%; left: 9%; font-size: 23px; animation-delay: -1.2s; }
-.final-stars button:nth-child(4) { top: 80%; left: 23%; font-size: 25px; animation-delay: -.3s; }
-.final-stars button:nth-child(5) { top: 9%; left: 55%; font-size: 21px; animation-delay: -1.7s; }
-.final-stars button:nth-child(6) { top: 16%; left: 88%; font-size: 26px; animation-delay: -.9s; }
-.final-stars button:nth-child(7) { top: 72%; left: 84%; font-size: 24px; animation-delay: -1.4s; }
-.final-stars button:nth-child(8) { top: 88%; left: 69%; font-size: 22px; animation-delay: -.4s; }
-.final-stars button:nth-child(9) { top: 52%; right: 5%; font-size: 24px; animation-delay: -1s; }
-
-.final-stars button:nth-child(1).is-current {
-    width: 48px;
-    height: 48px;
-    font-size: 29px;
-}
+.final-stars button:nth-child(1) { top: 12%; left: 13%; }
+.final-stars button:nth-child(2) { top: 23%; left: 77%; animation-delay: -.6s; }
+.final-stars button:nth-child(3) { top: 68%; left: 9%; animation-delay: -1.2s; }
+.final-stars button:nth-child(4) { top: 80%; left: 23%; animation-delay: -.3s; }
+.final-stars button:nth-child(5) { top: 9%; left: 55%; animation-delay: -1.7s; }
+.final-stars button:nth-child(6) { top: 16%; left: 88%; animation-delay: -.9s; }
+.final-stars button:nth-child(7) { top: 72%; left: 84%; animation-delay: -1.4s; }
+.final-stars button:nth-child(8) { top: 88%; left: 69%; animation-delay: -.4s; }
+.final-stars button:nth-child(9) { top: 52%; right: 5%; animation-delay: -1s; }
 
 @keyframes star-twinkle {
     to { opacity: .42; }

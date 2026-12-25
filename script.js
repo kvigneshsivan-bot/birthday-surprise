@@ -129,14 +129,17 @@ const CONFIG = {
         cover:
             "https://plain-apac-prod-public.komododecks.com/202612/22/clZgjwDpSSYjZtDrLEPk/image.jpg",
 
-        one:
+        loveLetter: [
             "https://plain-apac-prod-public.komododecks.com/202612/22/oJ9Bl5wDuhk1pO20TYLu/image.jpg",
-
-        two:
             "https://plain-apac-prod-public.komododecks.com/202612/22/ZKj0kXafKBpEvU4SraRs/image.jpg",
-
-        three:
             "https://plain-apac-prod-public.komododecks.com/202612/22/LyCBjI5fPBQCi1KKlcE3/image.jpg"
+        ],
+
+        birthdayWish: [
+            "assets/letter-photo-top.jpeg",
+            "assets/letter-photo-middle.jpeg",
+            "assets/letter-photo-bottom.png"
+        ]
     },
 
 };
@@ -485,6 +488,7 @@ function selectLetterPage(activeIndex) {
         letterTabs[index].setAttribute("aria-selected", String(isActive));
     });
 
+    setMemoryPhotos(activeIndex);
     playLetterAudio(activeIndex);
     requestAnimationFrame(() => fitLetterPage(letterPages[activeIndex]));
 
@@ -653,13 +657,15 @@ if (coverPhoto.complete) {
 }
 
 const configuredMemoryPhotos = [
-    CONFIG.photos.one,
-    CONFIG.photos.two,
-    CONFIG.photos.three
+    CONFIG.photos.loveLetter,
+    CONFIG.photos.birthdayWish
 ];
-memoryPhotos.forEach((image, index) => {
-    image.src = configuredMemoryPhotos[index];
-});
+function setMemoryPhotos(pageIndex) {
+    memoryPhotos.forEach((image, index) => {
+        image.src = configuredMemoryPhotos[pageIndex][index];
+    });
+}
+setMemoryPhotos(0);
 
 
 // =====================================
